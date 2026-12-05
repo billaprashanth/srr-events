@@ -11,7 +11,7 @@ export const BRAND = {
   mapsLink: "https://maps.app.goo.gl/hkXQwteaqs8EoqSb6",
 };
 
-export const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://srr-events-rouge.vercel.app";
+export const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://billa-events-rouge.vercel.app";
 
 export const img = (id: string) => `/media/${id}.webp`;
 export const thumb = (id: string) => `/media/${id}-sm.webp`;
