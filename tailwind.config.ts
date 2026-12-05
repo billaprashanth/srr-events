@@ -11,11 +11,12 @@ export default {
         ink: "#17100E",
       },
       fontFamily: {
-        sans: ['"Inter Tight Variable"', "system-ui", "sans-serif"],
-        display: ['"Inter Tight Variable"', "system-ui", "sans-serif"],
+        sans: ['"Inter Tight Variable"', '"Noto Sans Telugu"', "system-ui", "sans-serif"],
+        display: ['"Inter Tight Variable"', '"Noto Sans Telugu"', "system-ui", "sans-serif"],
         condensed: ["Anton", "Impact", "sans-serif"],
         serif: ['"Fraunces Variable"', "Georgia", "serif"],
         telugu: ['"Noto Sans Telugu"', "sans-serif"],
+        "telugu-display": ["Suranna", '"Noto Sans Telugu"', "serif"],
       },
       letterSpacing: { kicker: "0.22em" },
       keyframes: {

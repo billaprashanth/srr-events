@@ -2,7 +2,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { PROCESS } from "@/lib/data";
-import { Kicker } from "./ui";
+import { SectionTitle } from "./ui";
 
 const RIBBON = "M-40,170 C120,40 260,40 380,150 S640,280 760,150 S1000,20 1120,140 S1380,260 1480,120";
 
@@ -15,13 +15,10 @@ export default function Process() {
     <section id="process" className="relative overflow-hidden bg-ivory pb-20 pt-28 sm:pb-28 sm:pt-32">
       <div className="shell">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div>
-            <Kicker>How we work</Kicker>
-            <h2 className="h-display mt-4 text-[clamp(2.6rem,6vw,5.2rem)]">
-              Four steps, <span className="grad">one celebration.</span>
-            </h2>
-          </div>
-          <p className="max-w-[36ch] text-lg text-ink/60 lg:text-right">From the first phone call to the last flower taken down, one team handles all of it.</p>
+          <SectionTitle te="మా పని తీరు · 4 సులభమైన దశలు">
+            Four steps, <span className="grad">one celebration.</span>
+          </SectionTitle>
+          <p className="max-w-[36ch] text-[19px] text-ink/70 lg:text-right">From the first phone call to the last flower taken down, one team handles all of it.</p>
         </div>
       </div>
 
@@ -51,8 +48,9 @@ export default function Process() {
               className="relative rounded-3xl border border-gold/25 bg-white p-7 shadow-[0_24px_50px_-34px_rgba(122,20,38,.45)]"
             >
               <span className="font-serif text-5xl italic text-gold-500">{p.n}</span>
-              <h3 className="mt-4 text-2xl font-semibold tracking-tight">{p.title}</h3>
-              <p className="mt-2 leading-relaxed text-ink/60">{p.text}</p>
+              <p className="mt-4 font-telugu-display text-[28px] leading-none text-maroon-700">{p.te}</p>
+              <h3 className="mt-1 text-[24px] font-semibold tracking-tight">{p.title}</h3>
+              <p className="mt-2 text-[18px] leading-relaxed text-ink/70">{p.text}</p>
             </motion.div>
           ))}
         </div>

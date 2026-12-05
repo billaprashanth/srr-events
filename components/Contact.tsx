@@ -3,17 +3,18 @@ import { useState } from "react";
 import { MapPin, Phone, Send } from "lucide-react";
 import { BRAND, waLink } from "@/lib/data";
 import { usePlan } from "@/lib/plan";
-import { Kicker, WhatsAppIcon } from "./ui";
+import { SectionTitle, WhatsAppIcon } from "./ui";
+import Reveal from "./Reveal";
 
 const EVENTS = [
-  "Wedding",
-  "Reception",
-  "Haldi / Mangalasnanam",
-  "Engagement",
-  "Birthday",
-  "Cradle / Naming ceremony",
-  "House warming",
-  "Other",
+  "పెళ్లి · Wedding",
+  "రిసెప్షన్ · Reception",
+  "హల్దీ / మంగళస్నానం · Haldi",
+  "నిశ్చితార్థం · Engagement",
+  "పుట్టినరోజు · Birthday",
+  "బారసాల / ఉయ్యాల · Cradle ceremony",
+  "గృహప్రవేశం · House warming",
+  "ఇతర · Other",
 ];
 
 export function buildMessage(
@@ -44,7 +45,7 @@ export function buildMessage(
 
 export default function Contact() {
   const { items } = usePlan();
-  const [f, setF] = useState<Record<string, string>>({ event: "Wedding" });
+  const [f, setF] = useState<Record<string, string>>({ event: EVENTS[0] });
   const set =
     (k: string) =>
     (
@@ -60,7 +61,7 @@ export default function Contact() {
   };
 
   const field =
-    "w-full rounded-2xl border border-ink/10 bg-white px-4 py-3.5 text-[15px] outline-none transition placeholder:text-ink/35 focus:border-gold focus:ring-4 focus:ring-gold/15";
+    "w-full min-h-[60px] rounded-2xl border-2 border-ink/15 bg-white px-5 py-4 text-[18px] outline-none transition placeholder:text-ink/35 focus:border-gold focus:ring-4 focus:ring-gold/15";
 
   return (
     <section
@@ -69,20 +70,20 @@ export default function Contact() {
     >
       <div className="shell grid gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
         <div>
-          <Kicker>Book a visit</Kicker>
-          <h2 className="h-display mt-4 text-[clamp(2.6rem,6vw,5rem)]">
-            Let's plan your <span className="grad">celebration.</span>
-          </h2>
-          <p className="mt-5 max-w-[46ch] text-lg text-ink/60">
-            Tell us the date and the venue. The form opens WhatsApp with
-            everything filled in, including anything you added to your plan.
+          <Reveal>
+            <SectionTitle te="మీ వేడుకను ప్లాన్ చేద్దాం">
+              Let&apos;s plan your <span className="grad">celebration.</span>
+            </SectionTitle>
+          </Reveal>
+          <p className="mt-5 max-w-[46ch] text-[19px] text-ink/70">
+            Easiest way: just call us. Or fill in the date and the venue below, and WhatsApp opens with everything already written.
           </p>
 
           <form onSubmit={submit} className="mt-9 grid gap-3.5 sm:grid-cols-2">
             <input
               required
               className={field}
-              placeholder="Your name"
+              placeholder="పేరు · Your name"
               value={f.name || ""}
               onChange={set("name")}
               autoComplete="name"
@@ -90,7 +91,7 @@ export default function Contact() {
             <input
               required
               className={field}
-              placeholder="Phone number"
+              placeholder="ఫోన్ నంబర్ · Phone number"
               inputMode="tel"
               value={f.phone || ""}
               onChange={set("phone")}
@@ -115,32 +116,33 @@ export default function Contact() {
             />
             <input
               className={field}
-              placeholder="Venue / town"
+              placeholder="ఊరు / వేదిక · Venue or town"
               value={f.venue || ""}
               onChange={set("venue")}
             />
             <input
               className={field}
-              placeholder="Approx. guests"
+              placeholder="అతిథులు · Approx. guests"
               inputMode="numeric"
               value={f.guests || ""}
               onChange={set("guests")}
             />
             <textarea
               className={`${field} min-h-[110px] sm:col-span-2`}
-              placeholder="Anything else? Colours, flowers, a theme you liked…"
+              placeholder="ఇంకా ఏమైనా? · Colours, flowers, a design you liked…"
               value={f.note || ""}
               onChange={set("note")}
             />
             <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
-              <button type="submit" className="btn-maroon !text-lg">
-                Send on WhatsApp
-                <span className="btn-dot bg-white text-maroon-700">
-                  <Send className="h-4 w-4" />
+              <button type="submit" className="btn-big bg-[#128C4A] text-white">
+                <Send className="h-6 w-6" />
+                <span className="flex flex-col items-start leading-tight">
+                  <span className="font-telugu text-[16px]">వాట్సాప్ లో పంపండి</span>
+                  <span>Send on WhatsApp</span>
                 </span>
               </button>
               {items.length > 0 && (
-                <span className="text-sm text-ink/55">
+                <span className="text-[17px] text-ink/65">
                   + {items.length} item{items.length > 1 ? "s" : ""} from your
                   plan
                 </span>
@@ -156,10 +158,9 @@ export default function Contact() {
               className="group rounded-3xl bg-maroon-800 p-6 text-white transition hover:bg-maroon-700"
             >
               <Phone className="h-6 w-6 text-gold-300" />
-              <p className="mt-6 text-[12px] uppercase tracking-[0.2em] text-white/60">
-                Call {BRAND.owner}
-              </p>
-              <p className="mt-1 text-2xl font-semibold tracking-tight">
+              <p className="mt-6 font-telugu text-[18px] text-gold-300">కాల్ చేయండి</p>
+              <p className="text-[16px] text-white/75">Call {BRAND.owner}</p>
+              <p className="mt-1 text-[26px] font-semibold tracking-tight">
                 {BRAND.phone}
               </p>
             </a>
@@ -170,10 +171,9 @@ export default function Contact() {
               className="rounded-3xl bg-[#128C4A] p-6 text-white transition hover:brightness-110"
             >
               <WhatsAppIcon className="h-6 w-6" />
-              <p className="mt-6 text-[12px] uppercase tracking-[0.2em] text-white/70">
-                WhatsApp
-              </p>
-              <p className="mt-1 text-2xl font-semibold tracking-tight">
+              <p className="mt-6 font-telugu text-[18px]">వాట్సాప్</p>
+              <p className="text-[16px] text-white/80">WhatsApp</p>
+              <p className="mt-1 text-[26px] font-semibold tracking-tight">
                 Chat with us
               </p>
             </a>
@@ -192,12 +192,12 @@ export default function Contact() {
                 <p className="font-semibold">SRR Events</p>
                 <p className="text-ink/60">{BRAND.address}</p>
                 <a
-                  className="mt-2 inline-block text-sm font-semibold text-maroon-700"
+                  className="mt-3 inline-flex min-h-[48px] items-center rounded-full bg-maroon-700 px-5 text-[17px] font-semibold text-white"
                   target="_blank"
                   rel="noreferrer"
                   href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(BRAND.mapQuery)}`}
                 >
-                  Get directions →
+                  దారి చూపించు · Get directions →
                 </a>
               </div>
             </div>

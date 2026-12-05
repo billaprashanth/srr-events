@@ -9,10 +9,11 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 96px;
   -webkit-text-size-adjust: 100%;
 }
 body {
-  @apply bg-white font-sans text-ink antialiased;
+  @apply bg-white font-sans text-[18px] leading-relaxed text-ink antialiased;
   font-feature-settings: "ss01", "cv11";
 }
 ::selection {
@@ -25,7 +26,7 @@ body {
     @apply mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-14;
   }
   .kicker {
-    @apply flex items-center gap-3 text-[12px] font-medium uppercase tracking-kicker text-ink/70;
+    @apply flex items-center gap-3 text-[15px] font-semibold uppercase tracking-[0.16em] text-ink/75;
   }
   .kicker::before {
     content: "";
@@ -50,7 +51,11 @@ body {
     padding-bottom: 0.08em;
   }
   .btn {
-    @apply relative inline-flex items-center gap-3 rounded-full py-2 pl-6 pr-2 text-[15px] font-semibold transition-all duration-300 sm:text-base;
+    @apply relative inline-flex min-h-[56px] items-center gap-3 rounded-full py-2 pl-6 pr-2 text-[18px] font-semibold transition-all duration-300;
+  }
+  /* large, two-line (Telugu + English) action button, easy to read and tap */
+  .btn-big {
+    @apply relative inline-flex min-h-[64px] items-center gap-3.5 rounded-2xl px-6 py-3 text-[18px] font-bold transition-all duration-300 hover:-translate-y-0.5 active:scale-[.98];
   }
   .btn-maroon {
     @apply btn bg-maroon-700 text-white shadow-[0_10px_30px_-10px_rgba(122,20,38,.7),inset_0_0_0_1px_rgba(230,198,119,.55)] hover:bg-maroon-800;
@@ -65,11 +70,26 @@ body {
     transform: rotate(45deg);
   }
   .chip {
-    @apply inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white px-4 py-2 text-sm font-medium text-ink/80 transition-all hover:border-gold/60;
+    @apply inline-flex items-center gap-2 min-h-[48px] rounded-full border border-ink/15 bg-white px-5 py-2.5 text-[17px] font-semibold text-ink/80 transition-all hover:border-gold/60;
   }
   .icon-btn {
-    @apply grid h-10 w-10 place-items-center rounded-full border border-ink/15 bg-white text-ink transition hover:border-maroon/40 hover:text-maroon;
+    @apply grid h-12 w-12 place-items-center rounded-full border border-ink/15 bg-white text-ink transition hover:border-maroon/40 hover:text-maroon;
   }
+}
+
+/* drifting marigold petals in the hero */
+.petal {
+  opacity: 0;
+  animation-name: petal-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes petal-fall {
+  0% { transform: translate3d(0, -5vh, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.85; }
+  50% { transform: translate3d(40px, 50vh, 0) rotate(200deg); }
+  90% { opacity: 0.7; }
+  100% { transform: translate3d(-20px, 105vh, 0) rotate(420deg); opacity: 0; }
 }
 
 .no-scrollbar::-webkit-scrollbar {

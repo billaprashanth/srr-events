@@ -11,8 +11,14 @@ export const BRAND = {
   mapsLink: "https://maps.app.goo.gl/hkXQwteaqs8EoqSb6",
 };
 
+export const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://srr-events-rouge.vercel.app";
+
 export const img = (id: string) => `/media/${id}.webp`;
 export const thumb = (id: string) => `/media/${id}-sm.webp`;
+/** Resized, re-encoded copy served by the Next.js image optimiser (widths must be in next.config images sizes). */
+export const opt = (id: string, w: 640 | 828 | 1080 | 1200 | 1920, q = 72) =>
+  `/_next/image?url=${encodeURIComponent(img(id))}&w=${w}&q=${q}`;
+export const srcSet = (id: string) => `${opt(id, 640)} 640w, ${opt(id, 1080)} 1080w, ${opt(id, 1920)} 1920w`;
 
 export type CategoryKey =
   | "mandapam"
@@ -21,52 +27,68 @@ export type CategoryKey =
   | "entry"
   | "birthday"
   | "cradle"
-  | "jada";
+  | "jada"
+  | "trending";
 
 export const CATEGORIES: {
   key: CategoryKey;
   label: string;
+  te: string;
   short: string;
   line: string;
 }[] = [
   {
+    key: "trending",
+    te: "ట్రెండింగ్ డిజైన్లు",
+    label: "Trending Backdrops",
+    short: "Trending",
+    line: "This season's most-asked backdrops",
+  },
+  {
     key: "mandapam",
+    te: "పెళ్లి మండపాలు",
     label: "Wedding Mandapam",
     short: "Mandapam",
     line: "Temple-grade stages for the sacred moment",
   },
   {
     key: "reception",
+    te: "రిసెప్షన్ స్టేజీలు",
     label: "Reception Stages",
     short: "Reception",
     line: "Rose walls, royal seats and stage light",
   },
   {
     key: "haldi",
+    te: "హల్దీ & మంగళస్నానం",
     label: "Haldi & Mangalasnanam",
     short: "Haldi",
     line: "Marigold, brass and turmeric gold",
   },
   {
     key: "entry",
+    te: "స్వాగత తోరణాలు",
     label: "Grand Entrances",
     short: "Entrances",
     line: "Arches and walkways that announce the day",
   },
   {
     key: "birthday",
+    te: "పుట్టినరోజు వేడుకలు",
     label: "Birthdays & Balloons",
     short: "Birthdays",
     line: "Balloon worlds built around one name",
   },
   {
     key: "cradle",
+    te: "బారసాల & ఉయ్యాల",
     label: "Cradle & Naming",
     short: "Cradle",
     line: "Soft florals for baby's first ceremony",
   },
   {
     key: "jada",
+    te: "పూల జడ & దండలు",
     label: "Jada & Garlands",
     short: "Jada & Garlands",
     line: "Poola jada and varamala, strung fresh",
@@ -88,19 +110,37 @@ export const catLabel = (k: CategoryKey) =>
   CATEGORIES.find((c) => c.key === k)!.label;
 export const catShort = (k: CategoryKey) =>
   CATEGORIES.find((c) => c.key === k)!.short;
-export const photoTitle = (p: Photo) =>
-  `${catShort(p.cat)} · Look ${String(p.n).padStart(2, "0")}`;
+export const catTe = (k: CategoryKey) =>
+  CATEGORIES.find((c) => c.key === k)!.te;
+export const photoTitle = (p: Photo) => {
+  const t = TRENDING.find((x) => x.id === p.id);
+  return t ? `${t.en} · ${t.te}` : `${catShort(p.cat)} · Look ${String(p.n).padStart(2, "0")}`;
+};
 
-export const HERO_SLIDES = ["mandapam-01", "mandapam-08", "mandapam-05"];
+/** The 2026 trending backdrops, already branded with the SRR Events badge. */
+export const TRENDING: { id: string; en: string; te: string; note: string }[] = [
+  { id: "trending-04", en: "Radha Krishna", te: "రాధా కృష్ణ", note: "Painted backdrop · banana leaves · brass gramophones" },
+  { id: "trending-07", en: "Sita Rama Kalyanam", te: "సీతా రామ కళ్యాణం", note: "Rama & Sita mural · white cows · banana plants" },
+  { id: "trending-08", en: "Shiva Parvati", te: "శివ పార్వతి", note: "Lotus pond mural · gold diyas · mango-leaf toran" },
+  { id: "trending-02", en: "Kamadhenu Namam", te: "కామధేనువు నామం", note: "Maroon Tirupati namam · cows · jasmine jhalar" },
+  { id: "trending-05", en: "Pichwai Gajaraju", te: "పిచ్వాయి గజరాజు", note: "Pichwai elephants · lotus vines · jasmine jhalar" },
+  { id: "trending-09", en: "Divine Hands", te: "దివ్య హస్తాలు", note: "Mehendi hand meets lotus · soft green mural" },
+  { id: "trending-06", en: "Muggulu Backdrop", te: "ముగ్గుల అలంకరణ", note: "Maroon muggulu on ivory · brass lamps" },
+  { id: "trending-01", en: "Floral Ring", te: "పూల వలయం", note: "Green floral ring · couple name board" },
+  { id: "trending-03", en: "Golden Arches", te: "బంగారు తోరణాలు", note: "Gold arches · flower crowns · ivory sofa" },
+];
 
-export const TICKER = [
-  ["Mandapam", "Temple-grade stages for the sacred moment"],
-  ["Haldi", "Marigold, brass and turmeric gold"],
-  ["Entrances", "Arches and walkways that announce the day"],
-  ["Reception", "Rose walls, royal seats and stage light"],
-  ["Birthdays", "Balloon worlds built around one name"],
-  ["Cradle", "Soft florals for baby's first ceremony"],
-  ["Jada", "Poola jada and varamala, strung fresh"],
+export const HERO_SLIDES = ["mandapam-01", "trending-04", "mandapam-08", "trending-08", "mandapam-05"];
+
+export const TICKER: [string, string, string][] = [
+  ["Trending", "ట్రెండింగ్", "Radha Krishna, Sita Rama & Shiva Parvati backdrops"],
+  ["Mandapam", "మండపం", "Temple-grade stages for the sacred moment"],
+  ["Haldi", "హల్దీ", "Marigold, brass and turmeric gold"],
+  ["Entrances", "తోరణాలు", "Arches and walkways that announce the day"],
+  ["Reception", "రిసెప్షన్", "Rose walls, royal seats and stage light"],
+  ["Birthdays", "పుట్టినరోజు", "Balloon worlds built around one name"],
+  ["Cradle", "బారసాల", "Soft florals for baby's first ceremony"],
+  ["Jada", "పూల జడ", "Poola jada and varamala, strung fresh"],
 ];
 
 export const ARCHES: {
@@ -581,21 +621,25 @@ export const PROCESS = [
   {
     n: "01",
     title: "Visit & brief",
+    te: "సందర్శన",
     text: "Call or WhatsApp us. We visit the venue, take measurements and listen to what the family wants.",
   },
   {
     n: "02",
     title: "Design the look",
+    te: "డిజైన్ ఎంపిక",
     text: "We pick a theme, colours, flowers and lighting, and show you real setups we've built before.",
   },
   {
     n: "03",
     title: "Build on site",
+    te: "వేదిక అలంకరణ",
     text: "Our crew sets up the stage, entrance and florals at the venue, on time for the muhurtham.",
   },
   {
     n: "04",
     title: "Celebrate",
+    te: "మీ వేడుక",
     text: "You enjoy the day. We stay through the event and take everything down after.",
   },
 ];

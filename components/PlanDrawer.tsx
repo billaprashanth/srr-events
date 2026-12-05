@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ClipboardList, Send, Trash2, X } from "lucide-react";
 import { thumb, waLink } from "@/lib/data";
@@ -40,14 +41,14 @@ export default function PlanDrawer() {
                     <p className="mt-4 max-w-[28ch]">
                       Nothing here yet. Tap <b className="text-ink">+</b> on any setup, theme or photo to start your plan.
                     </p>
-                    {liked.length > 0 && <p className="mt-3 text-sm">You've saved {liked.length} favourite{liked.length > 1 ? "s" : ""} with ♥.</p>}
+                    {liked.length > 0 && <p className="mt-3 text-sm">You&apos;ve saved {liked.length} favourite{liked.length > 1 ? "s" : ""} with ♥.</p>}
                   </div>
                 ) : (
                   <ul className="divide-y divide-ink/10">
                     {items.map((x) => (
                       <li key={x.id} className="flex items-center gap-4 py-3">
                         {x.image ? (
-                          // eslint-disable-next-line @next/next/no-img-element
+                           
                           <img src={thumb(x.image)} alt="" className="h-14 w-14 rounded-xl object-cover" />
                         ) : (
                           <span className="h-14 w-14 rounded-xl bg-gold-50" />
@@ -66,7 +67,7 @@ export default function PlanDrawer() {
               </div>
 
               <div className="border-t border-ink/10 px-6 py-5">
-                <p className="text-sm text-ink/55">We'll reply with ideas and a quote for everything in your plan.</p>
+                <p className="text-sm text-ink/55">We&apos;ll reply with ideas and a quote for everything in your plan.</p>
                 <div className="mt-4 flex gap-3">
                   <a
                     href={waLink(buildMessage({}, items))}
@@ -76,9 +77,9 @@ export default function PlanDrawer() {
                   >
                     <WhatsAppIcon /> Send plan on WhatsApp
                   </a>
-                  <a href="/#contact" onClick={() => setOpen(false)} className="icon-btn !h-[52px] !w-[52px]" aria-label="Go to the enquiry form">
+                  <Link href="/#contact" onClick={() => setOpen(false)} className="icon-btn !h-[52px] !w-[52px]" aria-label="Go to the enquiry form">
                     <Send className="h-4 w-4" />
-                  </a>
+                  </Link>
                 </div>
                 {items.length > 0 && (
                   <button onClick={clear} className="mt-3 text-xs font-semibold uppercase tracking-[0.18em] text-ink/45 hover:text-maroon-700">

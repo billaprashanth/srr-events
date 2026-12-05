@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 
 export type PlanItem = { id: string; title: string; kind: string; image?: string };
 
@@ -29,6 +29,8 @@ export function PlanProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     try {
       const s = JSON.parse(localStorage.getItem(KEY) || "{}");
+      // restoring saved state after hydration (localStorage is browser-only)
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       if (Array.isArray(s.items)) setItems(s.items);
       if (Array.isArray(s.liked)) setLiked(s.liked);
     } catch {}
@@ -39,10 +41,11 @@ export function PlanProvider({ children }: { children: React.ReactNode }) {
     } catch {}
   }, [items, liked]);
 
+  const toastTimer = useRef<number | undefined>(undefined);
   const flash = useCallback((m: string) => {
     setToast(m);
-    window.clearTimeout((flash as any)._t);
-    (flash as any)._t = window.setTimeout(() => setToast(null), 2200);
+    window.clearTimeout(toastTimer.current);
+    toastTimer.current = window.setTimeout(() => setToast(null), 2200);
   }, []);
 
   const add = useCallback(
