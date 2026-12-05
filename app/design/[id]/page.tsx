@@ -19,8 +19,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const p = PHOTOS.find((x) => x.id === id);
   if (!p) return {};
-  const title = `${photoTitle(p)} · SRR Events`;
-  const description = `${catLabel(p.cat)} (${catTe(p.cat)}) decoration by SRR Events, Kathlapur. Call ${BRAND.phone}.`;
+  const title = `${photoTitle(p)} · BILLA Events`;
+  const description = `${catLabel(p.cat)} (${catTe(p.cat)}) decoration by BILLA Events, Kathlapur. Call ${BRAND.phone}.`;
   const h = Math.round((p.h * 640) / p.w);
   return {
     title,
@@ -47,11 +47,11 @@ export default async function DesignPage({ params }: Props) {
           <p className="mt-8 font-telugu-display text-[clamp(1.8rem,4vw,2.6rem)] text-gold-300">{catTe(p.cat)}</p>
           <h1 className="h-display mt-2 text-[clamp(2.2rem,5vw,4rem)]">{title}</h1>
           <div className="mt-8 overflow-hidden rounded-[24px] shadow-[0_0_0_1px_rgba(230,198,119,.4)]">
-            <img src={opt(p.id, 1920)} srcSet={srcSet(p.id)} sizes="100vw" width={p.w} height={p.h} alt={`${catLabel(p.cat)} by SRR Events`} className="h-auto w-full" />
+            <img src={opt(p.id, 1920)} srcSet={srcSet(p.id)} sizes="100vw" width={p.w} height={p.h} alt={`${catLabel(p.cat)} by BILLA Events`} className="h-auto w-full" />
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
-              href={waLink(`నమస్తే SRR Events! I want this design: ${title}\n${designUrl(p.id)}`)}
+              href={waLink(`నమస్తే BILLA Events! I want this design: ${title}\n${designUrl(p.id)}`)}
               target="_blank"
               rel="noreferrer"
               className="btn-big bg-[#128C4A] text-white"

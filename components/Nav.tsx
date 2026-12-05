@@ -48,7 +48,7 @@ export default function Nav({ base = "" }: { base?: string }) {
               : "border-gold/40 bg-maroon-950/35"
           }`}
         >
-          <a href={`${base}#home`} aria-label="SRR Events home" className="shrink-0">
+          <a href={`${base}#home`} aria-label="BILLA Events home" className="shrink-0">
             <Logo />
           </a>
 

@@ -1,6 +1,6 @@
-# SRR Events — Wedding & Event Decorators
+# BILLA Events — Wedding & Event Decorators
 
-Website for **SRR Events** (Ganesh Billa · Kathlapur, Vemulawada Road, Telangana · +91 94417 01754).
+Website for **BILLA Events** (Ganesh Billa · Kathlapur, Vemulawada Road, Telangana · +91 94417 01754).
 
 Built with Next.js 15, Tailwind CSS and Framer Motion.
 

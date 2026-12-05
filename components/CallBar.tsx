@@ -29,7 +29,7 @@ export default function CallBar() {
             <span className="text-[15px] font-bold">Call now</span>
           </span>
         </a>
-        <a href={waLink("నమస్తే SRR Events! Hi, I want to plan an event.")} target="_blank" rel="noreferrer" className="flex min-h-[60px] items-center justify-center gap-2.5 rounded-2xl bg-[#128C4A] text-white active:scale-[.98]">
+        <a href={waLink("నమస్తే BILLA Events! Hi, I want to plan an event.")} target="_blank" rel="noreferrer" className="flex min-h-[60px] items-center justify-center gap-2.5 rounded-2xl bg-[#128C4A] text-white active:scale-[.98]">
           <WhatsAppIcon className="h-6 w-6" />
           <span className="flex flex-col leading-tight">
             <span className="font-telugu text-[17px] font-semibold">వాట్సాప్</span>
@@ -44,7 +44,7 @@ export default function CallBar() {
         className="fixed bottom-6 right-6 z-[55] hidden flex-col items-end gap-3 md:flex"
       >
         <a
-          href={waLink("నమస్తే SRR Events! Hi, I want to plan an event.")}
+          href={waLink("నమస్తే BILLA Events! Hi, I want to plan an event.")}
           target="_blank"
           rel="noreferrer"
           className="group flex items-center gap-3 rounded-full bg-[#128C4A] py-3 pl-5 pr-3 text-white shadow-[0_18px_40px_-12px_rgba(18,140,74,.7)] transition hover:-translate-y-0.5"

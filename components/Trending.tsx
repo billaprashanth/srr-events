@@ -34,7 +34,7 @@ function Card({ k, onOpen }: { k: number; onOpen: () => void }) {
           src={opt(t.id, 1080)}
           srcSet={srcSet(t.id)}
           sizes={big ? "(min-width: 768px) 92vw, 100vw" : "(min-width: 768px) 46vw, 100vw"}
-          alt={`${t.en} backdrop decoration by SRR Events`}
+          alt={`${t.en} backdrop decoration by BILLA Events`}
           width={p.w}
           height={p.h}
           loading={big ? "eager" : "lazy"}
@@ -58,7 +58,7 @@ function Card({ k, onOpen }: { k: number; onOpen: () => void }) {
           <p className="mt-1.5 text-[17px] text-white/70">{t.note}</p>
         </div>
         <a
-          href={waLink(`నమస్తే SRR Events! I want this design from your website: ${t.en} (${t.te}). Please share details and price.\n${designUrl(t.id)}`)}
+          href={waLink(`నమస్తే BILLA Events! I want this design from your website: ${t.en} (${t.te}). Please share details and price.\n${designUrl(t.id)}`)}
           target="_blank"
           rel="noreferrer"
           className="btn-big shrink-0 justify-center bg-[#128C4A] text-white hover:brightness-110"

@@ -26,7 +26,7 @@ export default function PlanDrawer() {
             >
               <div className="flex items-center justify-between border-b border-ink/10 px-6 py-5">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-ink/50">SRR Events</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-ink/50">BILLA Events</p>
                   <h3 className="text-2xl font-semibold tracking-tight">My event plan</h3>
                 </div>
                 <button onClick={() => setOpen(false)} className="icon-btn" aria-label="Close plan">

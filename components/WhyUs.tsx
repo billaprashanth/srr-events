@@ -35,8 +35,8 @@ export default function WhyUs() {
     <section id="why" className="relative overflow-hidden bg-white pb-24 pt-24 sm:pb-28 sm:pt-28">
       <div className="shell">
         <Reveal>
-          <SectionTitle te="SRR నే ఎందుకు?" center>
-            Why families <span className="grad">choose SRR</span>
+          <SectionTitle te="బిల్లా ఈవెంట్స్ నే ఎందుకు?" center>
+            Why families <span className="grad">choose BILLA</span>
           </SectionTitle>
         </Reveal>
 

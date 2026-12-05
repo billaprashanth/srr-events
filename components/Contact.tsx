@@ -22,7 +22,7 @@ export function buildMessage(
   items: { title: string; kind: string; image?: string }[],
 ) {
   const lines = [
-    "Hi SRR Events! I'd like to plan an event.",
+    "Hi BILLA Events! I'd like to plan an event.",
     "",
     f.name && `Name: ${f.name}`,
     f.phone && `Phone: ${f.phone}`,
@@ -168,7 +168,7 @@ export default function Contact() {
               </p>
             </a>
             <a
-              href={waLink("Hi SRR Events!")}
+              href={waLink("Hi BILLA Events!")}
               target="_blank"
               rel="noreferrer"
               className="rounded-3xl bg-[#128C4A] p-6 text-white transition hover:brightness-110"
@@ -183,7 +183,7 @@ export default function Contact() {
           </div>
           <div className="overflow-hidden rounded-3xl border border-ink/10">
             <iframe
-              title="SRR Events location map"
+              title="BILLA Events location map"
               src={`https://www.google.com/maps?q=${encodeURIComponent(BRAND.mapQuery)}&output=embed`}
               className="h-[300px] w-full border-0 grayscale-[.3] lg:h-[340px]"
               loading="lazy"
@@ -192,7 +192,7 @@ export default function Contact() {
             <div className="flex items-start gap-3 bg-ivory p-5">
               <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-maroon-700" />
               <div>
-                <p className="font-semibold">SRR Events</p>
+                <p className="font-semibold">BILLA Events</p>
                 <p className="text-ink/60">{BRAND.address}</p>
                 <a
                   className="mt-3 inline-flex min-h-[48px] items-center rounded-full bg-maroon-700 px-5 text-[17px] font-semibold text-white"
