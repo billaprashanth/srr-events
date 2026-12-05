@@ -1,10 +1,10 @@
 "use client";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Check, Heart } from "lucide-react";
-import { WEDDINGS, img, thumb } from "@/lib/data";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { WEDDINGS, opt, thumb, waLink } from "@/lib/data";
 import { usePlan } from "@/lib/plan";
-import { Kicker } from "./ui";
+import { SectionTitle, WhatsAppIcon } from "./ui";
 
 export default function Weddings() {
   const [c, setC] = useState(4);
@@ -17,11 +17,11 @@ export default function Weddings() {
 
   return (
     <section id="weddings" className="relative overflow-hidden bg-white pb-20 pt-28 sm:pb-24 sm:pt-32">
-      <div className="shell text-center">
-        <Kicker center>For the muhurtham and every vow after</Kicker>
-        <h2 className="h-display mt-4 text-[clamp(2.6rem,6.5vw,5.6rem)]">
+      <div className="shell">
+        <SectionTitle te="పెళ్లి మండపాలు" center>
           The Wedding <span className="text-maroon-700">Collection</span>
-        </h2>
+        </SectionTitle>
+        <p className="mx-auto mt-4 max-w-[46ch] text-center text-[19px] text-ink/70">Swipe or use the arrows to see each mandapam we have built.</p>
       </div>
 
       <motion.div
@@ -57,11 +57,11 @@ export default function Weddings() {
                   a === 0 ? "shadow-[0_0_0_3px_#E6C677,0_30px_60px_-20px_rgba(201,154,62,.65)]" : "shadow-[0_24px_40px_-24px_rgba(23,16,14,.5)]"
                 }`}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={a === 0 ? img(x.id) : thumb(x.id)} alt={x.name} draggable={false} className="h-full w-full object-cover" style={{ objectPosition: x.pos || "50% 50%" }} />
+                { }
+                <img src={a === 0 ? opt(x.id, 828) : thumb(x.id)} alt={x.name} draggable={false} className="h-full w-full object-cover" style={{ objectPosition: x.pos || "50% 50%" }} />
                 {a > 0 && <div className="absolute inset-0 bg-white/10" />}
                 {x.tag && (
-                  <span className="absolute right-0 top-[22%] rounded-l-md bg-maroon-700 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-white">{x.tag}</span>
+                  <span className="absolute right-0 top-[22%] rounded-l-md bg-maroon-700 px-3 py-1 text-[14px] font-bold text-white">{x.tag}</span>
                 )}
               </div>
             </motion.button>
@@ -73,27 +73,31 @@ export default function Weddings() {
         <AnimatePresence mode="wait">
           <motion.div key={w.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.25 }}>
             <h3 className="text-[clamp(1.8rem,3.4vw,2.6rem)] font-semibold tracking-tight">{w.name}</h3>
-            <p className="mt-1 text-ink/55">{w.note}</p>
-            <p className="mt-2 text-xl font-semibold text-gold-500">Custom quote</p>
+            <p className="mt-1 text-[18px] text-ink/65">{w.note}</p>
           </motion.div>
         </AnimatePresence>
-        <div className="mt-5 flex items-center justify-center gap-3">
-          <button onClick={() => go(-1)} className="icon-btn !h-12 !w-12" aria-label="Previous mandapam">
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+          <button onClick={() => go(-1)} className="icon-btn !h-14 !w-14" aria-label="Previous mandapam">
             <ArrowLeft className="h-5 w-5" />
           </button>
           <button
             onClick={() => (added ? plan.remove(pid) : plan.add({ id: pid, title: `${w.name} mandapam`, kind: "Wedding", image: w.id }))}
-            className={`flex min-w-[220px] items-center justify-center gap-2 rounded-full px-8 py-3.5 text-[17px] font-semibold text-white shadow-[inset_0_0_0_1.5px_rgba(230,198,119,.7)] transition ${
+            className={`flex min-h-[56px] min-w-[180px] items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[18px] font-semibold text-white shadow-[inset_0_0_0_1.5px_rgba(230,198,119,.7)] transition ${
               added ? "bg-ink" : "bg-maroon-700 hover:bg-maroon-800"
             }`}
           >
             {added && <Check className="h-4 w-4" />}
             {added ? "In your plan" : "Add to my plan"}
           </button>
-          <button onClick={() => plan.toggleLike(pid)} className="icon-btn !h-12 !w-12 text-maroon-700" aria-label="Save">
-            <Heart className="h-5 w-5" fill={plan.isLiked(pid) ? "currentColor" : "none"} />
-          </button>
-          <button onClick={() => go(1)} className="icon-btn !h-12 !w-12" aria-label="Next mandapam">
+          <a
+            href={waLink(`నమస్తే SRR Events! I liked the ${w.name} mandapam on your website. Please share details.`)}
+            target="_blank"
+            rel="noreferrer"
+            className="hidden min-h-[56px] items-center gap-2 rounded-full bg-[#128C4A] px-6 text-[17px] font-semibold text-white sm:inline-flex"
+          >
+            <WhatsAppIcon className="h-5 w-5" /> Ask on WhatsApp
+          </a>
+          <button onClick={() => go(1)} className="icon-btn !h-14 !w-14" aria-label="Next mandapam">
             <ArrowRight className="h-5 w-5" />
           </button>
         </div>

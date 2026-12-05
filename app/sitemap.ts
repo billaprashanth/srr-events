@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://srr-events.vercel.app";
+import { SITE } from "@/lib/data";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${SITE}/`, changeFrequency: "monthly", priority: 1 },

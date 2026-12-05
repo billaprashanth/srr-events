@@ -18,7 +18,7 @@ export function Logo({ light = true, compact = false }: { light?: boolean; compa
     <span className={`flex flex-col items-center leading-none ${light ? "text-white" : "text-maroon-800"}`}>
       <Lotus className="mb-0.5 h-4 w-7 text-gold-300" />
       <span className="font-serif text-[19px] font-medium tracking-[0.2em] sm:text-[21px]">SRR&nbsp;EVENTS</span>
-      {!compact && <span className="mt-1 text-[7.5px] font-semibold tracking-[0.42em] text-gold-300">DÉCOR · WEDDINGS</span>}
+      {!compact && <span className="mt-1 text-[9px] font-semibold tracking-[0.36em] text-gold-300">DÉCOR · WEDDINGS</span>}
     </span>
   );
 }
@@ -68,5 +68,68 @@ export function ArchDefs() {
         </clipPath>
       </defs>
     </svg>
+  );
+}
+
+/** Bilingual section heading: Telugu line on top, English display line below. */
+export function SectionTitle({
+  te,
+  children,
+  center = false,
+  light = false,
+  className = "",
+}: {
+  te: string;
+  children: React.ReactNode;
+  center?: boolean;
+  light?: boolean;
+  className?: string;
+}) {
+  return (
+    <div className={`${center ? "text-center" : ""} ${className}`}>
+      <p
+        className={`flex items-center gap-3 font-telugu-display text-[clamp(1.5rem,3vw,2.1rem)] leading-tight ${
+          center ? "justify-center" : ""
+        } ${light ? "text-gold-300" : "text-maroon-700"}`}
+      >
+        <GoldRule />
+        <span>{te}</span>
+        {center && <GoldRule flip />}
+      </p>
+      <h2 className={`h-display mt-3 text-[clamp(2.5rem,6vw,5rem)] ${light ? "text-white" : ""}`}>{children}</h2>
+    </div>
+  );
+}
+
+/** Small muggulu-inspired gold dash used beside headings. */
+export function GoldRule({ flip = false }: { flip?: boolean }) {
+  return (
+    <svg viewBox="0 0 44 10" className={`h-2.5 w-11 shrink-0 text-gold-500 ${flip ? "-scale-x-100" : ""}`} aria-hidden>
+      <path d="M0 5h30" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M36 1 40 5 36 9 32 5Z" fill="currentColor" />
+      <circle cx="43" cy="5" r="1" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** Muggulu dot-and-diamond divider between sections. */
+export function Muggu({ className = "" }: { className?: string }) {
+  return (
+    <div className={`flex items-center justify-center gap-3 text-gold-500 ${className}`} aria-hidden>
+      <span className="h-px w-16 bg-gradient-to-r from-transparent to-gold-500 sm:w-28" />
+      <svg viewBox="0 0 40 40" className="h-7 w-7 animate-[spin_24s_linear_infinite]">
+        <path d="M20 2 38 20 20 38 2 20Z" fill="none" stroke="currentColor" strokeWidth="1.3" />
+        <path d="M20 10 30 20 20 30 10 20Z" fill="currentColor" fillOpacity=".25" stroke="currentColor" strokeWidth="1" />
+        {[
+          [20, 6],
+          [34, 20],
+          [20, 34],
+          [6, 20],
+        ].map(([x, y]) => (
+          <circle key={`${x}${y}`} cx={x} cy={y} r="1.4" fill="currentColor" />
+        ))}
+      </svg>
+      <span className="h-px w-16 bg-gradient-to-l from-transparent to-gold-500 sm:w-28" />
+    </div>
   );
 }

@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import GalleryGrid from "@/components/GalleryGrid";
 
 export const metadata: Metadata = {
-  title: "Gallery · SRR Events",
+  title: "Gallery · గ్యాలరీ · SRR Events",
   description: "Real wedding mandapams, reception stages, haldi setups, entrances, birthday and cradle ceremony décor by SRR Events, Kathlapur.",
 };
 
@@ -16,11 +16,11 @@ export default function GalleryPage() {
       <main className="bg-white">
         <div className="bg-maroon-950 pb-16 pt-36 text-white sm:pt-44">
           <div className="shell">
-            <p className="kicker !text-white/70">The full archive</p>
-            <h1 className="h-display mt-4 text-[clamp(2.8rem,8vw,7rem)]">
+            <p className="font-telugu-display text-[clamp(1.8rem,4vw,2.6rem)] text-gold-300">మా అలంకరణల గ్యాలరీ</p>
+            <h1 className="h-display mt-2 text-[clamp(2.8rem,8vw,7rem)]">
               Our <span className="font-serif font-normal italic text-gold-300">Gallery.</span>
             </h1>
-            <p className="mt-5 max-w-[52ch] text-lg text-white/75">Every photo here is a setup our crew built. Tap one to see it large and add it to your plan.</p>
+            <p className="mt-5 max-w-[52ch] text-[19px] text-white/85">Every photo here is a setup our crew built. Pick a type below, then tap any photo to see it large and ask us about it on WhatsApp.</p>
           </div>
         </div>
         <Suspense>

@@ -2,7 +2,7 @@
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Check, ClipboardList, Heart, X } from "lucide-react";
-import { Photo, catLabel, img, photoTitle, thumb, waLink } from "@/lib/data";
+import { Photo, catLabel, catTe, opt, photoTitle, srcSet, thumb, waLink } from "@/lib/data";
 import { usePlan } from "@/lib/plan";
 import { WhatsAppIcon } from "./ui";
 
@@ -43,11 +43,11 @@ export default function Lightbox({ list, index, onIndex, onClose }: { list: Phot
           aria-label={photoTitle(p)}
         >
           <div className="flex items-center justify-between px-5 py-4 sm:px-8">
-            <span className="text-[12px] font-medium tracking-[0.2em] text-ink/50">
+            <span className="text-[17px] font-semibold text-ink/60">
               {index + 1} / {list.length}
             </span>
-            <button onClick={onClose} className="flex items-center gap-2 text-[12px] font-semibold tracking-[0.2em] text-ink/70 hover:text-ink">
-              CLOSE <X className="h-4 w-4" />
+            <button onClick={onClose} className="flex min-h-[52px] items-center gap-2 rounded-full bg-ink px-5 text-[17px] font-bold text-white">
+              <X className="h-5 w-5" /> <span className="font-telugu">మూసివేయి</span> · Close
             </button>
           </div>
 
@@ -70,11 +70,13 @@ export default function Lightbox({ list, index, onIndex, onClose }: { list: Phot
               >
                 <Pin className="absolute -top-5 left-1/2 z-10 -translate-x-1/2" />
                 <div className="bg-white p-2.5 pb-3 shadow-[0_40px_80px_-30px_rgba(23,16,14,.55)] sm:p-3">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  { }
                   <img
-                    src={img(p.id)}
+                    src={opt(p.id, 1200)}
+                    srcSet={srcSet(p.id)}
+                    sizes="90vw"
                     alt={`${catLabel(p.cat)} decoration by SRR Events`}
-                    className="max-h-[56svh] w-auto max-w-[min(88vw,1100px)] object-contain"
+                    className="max-h-[52svh] w-auto max-w-[min(88vw,1100px)] object-contain"
                     style={{ backgroundImage: `url(${thumb(p.id)})`, backgroundSize: "cover" }}
                   />
                 </div>
@@ -90,17 +92,19 @@ export default function Lightbox({ list, index, onIndex, onClose }: { list: Phot
           </div>
 
           <div className="flex flex-col items-center px-5 pb-8 pt-5 text-center" onClick={(e) => e.stopPropagation()}>
-            <p className="text-[15px] font-bold uppercase tracking-[0.2em] text-ink">{photoTitle(p)}</p>
-            <p className="mt-1 text-sm text-ink/55">{catLabel(p.cat)} · SRR Events</p>
+            <p className="text-[20px] font-bold text-ink">{photoTitle(p)}</p>
+            <p className="mt-1 text-[17px] text-ink/65">
+              {catLabel(p.cat)} · <span className="font-telugu">{catTe(p.cat)}</span>
+            </p>
             <div className="mt-4 flex items-center gap-3">
               <button
                 onClick={() => (added ? plan.remove(pid) : plan.add({ id: pid, title: photoTitle(p), kind: catLabel(p.cat), image: p.id }))}
-                className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-[13px] font-bold uppercase tracking-[0.16em] transition ${
+                className={`inline-flex min-h-[56px] items-center gap-2 rounded-full px-6 py-3 text-[17px] font-bold transition ${
                   added ? "bg-ink text-white" : "bg-maroon-700 text-white hover:bg-maroon-800"
                 }`}
               >
                 {added ? <Check className="h-4 w-4" /> : <ClipboardList className="h-4 w-4" />}
-                {added ? "In your plan" : "I want this setup"}
+                {added ? "In your plan" : "Add to my plan"}
               </button>
               <button onClick={() => plan.toggleLike(pid)} className="icon-btn !h-11 !w-11 text-maroon-700" aria-label="Save photo">
                 <Heart className="h-[18px] w-[18px]" fill={plan.isLiked(pid) ? "currentColor" : "none"} />
@@ -110,9 +114,9 @@ export default function Lightbox({ list, index, onIndex, onClose }: { list: Phot
               target="_blank"
               rel="noreferrer"
               href={waLink(`Hi SRR Events, I liked this setup on your website: ${photoTitle(p)} (${catLabel(p.cat)}). Can you share details?`)}
-              className="mt-3 inline-flex items-center gap-1.5 border-b border-ink/40 pb-0.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-ink/70 hover:text-ink"
+              className="mt-3 inline-flex min-h-[56px] items-center gap-2 rounded-full bg-[#128C4A] px-6 text-[17px] font-bold text-white hover:brightness-110"
             >
-              <WhatsAppIcon className="h-3.5 w-3.5" /> Ask about this on WhatsApp
+              <WhatsAppIcon className="h-5 w-5" /> <span className="font-telugu">ఈ డిజైన్ కావాలి</span> · Ask on WhatsApp
             </a>
           </div>
         </motion.div>

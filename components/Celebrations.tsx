@@ -1,15 +1,10 @@
 "use client";
 import { motion } from "framer-motion";
-import { ARCHES, img, thumb } from "@/lib/data";
-import { ArchDefs, Kicker } from "./ui";
+import { ARCHES, catTe, img, thumb } from "@/lib/data";
+import { ArchDefs, SectionTitle } from "./ui";
 
 const ARCH_D =
   "M0,1 L0,0.42 L0.05,0.42 L0.05,0.36 L0.1,0.36 C0.14,0.24 0.3,0.18 0.42,0.08 C0.46,0.05 0.48,0.02 0.5,0 C0.52,0.02 0.54,0.05 0.58,0.08 C0.7,0.18 0.86,0.24 0.9,0.36 L0.95,0.36 L0.95,0.42 L1,0.42 L1,1 Z";
-
-export function filterGallery(cat: string) {
-  window.dispatchEvent(new CustomEvent("srr:filter", { detail: cat }));
-  document.getElementById("gallery")?.scrollIntoView({ behavior: "smooth" });
-}
 
 export default function Celebrations() {
   return (
@@ -17,22 +12,19 @@ export default function Celebrations() {
       <ArchDefs />
       <div className="shell">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div>
-            <Kicker>The SRR Archive</Kicker>
-            <h2 className="h-display mt-4 text-[clamp(2.6rem,6vw,5.2rem)]">
-              Six Celebrations. <span className="grad">One Signature</span>
-            </h2>
-          </div>
-          <p className="max-w-[34ch] text-lg leading-relaxed text-ink/60 lg:text-right">
-            Decorated by hand, remembered for a lifetime. Six kinds of celebration, one crew that builds every one of them.
+          <SectionTitle te="మేము చేసే అలంకరణలు">
+            What we <span className="grad">decorate</span>
+          </SectionTitle>
+          <p className="max-w-[36ch] text-[19px] leading-relaxed text-ink/70 lg:text-right">
+            Six kinds of celebration, one crew that builds every one of them. Tap any one to see all its photos.
           </p>
         </div>
 
-        <div className="mt-14 grid grid-cols-2 gap-x-5 gap-y-12 sm:grid-cols-3 lg:grid-cols-6 lg:gap-x-6">
+        <div className="mt-14 grid grid-cols-2 gap-x-4 gap-y-12 sm:grid-cols-3 lg:grid-cols-6 lg:gap-x-6">
           {ARCHES.map((a, i) => (
-            <motion.button
+            <motion.a
               key={a.cat}
-              onClick={() => filterGallery(a.cat)}
+              href={`/gallery?c=${a.cat}`}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
@@ -49,7 +41,7 @@ export default function Celebrations() {
                 </svg>
                 <div className="relative aspect-[3/4.3] drop-shadow-[0_18px_28px_rgba(122,20,38,.18)] transition-[filter] duration-500 group-hover:drop-shadow-[0_24px_40px_rgba(201,154,62,.45)]">
                   <div className="arch-clip absolute inset-0 overflow-hidden bg-gold-50">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    { }
                     <img
                       src={thumb(a.image)}
                       srcSet={`${thumb(a.image)} 640w, ${img(a.image)} 1600w`}
@@ -74,9 +66,12 @@ export default function Celebrations() {
                   </svg>
                 </div>
               </div>
-              <span className="mt-5 max-w-[16ch] text-[12px] font-semibold uppercase leading-snug tracking-[0.22em] text-ink">{a.label}</span>
-              <span className="mt-1.5 text-[12px] text-maroon-700 opacity-0 transition-opacity group-hover:opacity-100">View gallery →</span>
-            </motion.button>
+              <span className="mt-5 font-telugu text-[19px] font-semibold leading-snug text-maroon-700">{catTe(a.cat)}</span>
+              <span className="mt-0.5 max-w-[18ch] text-[18px] font-semibold leading-snug text-ink">{a.label}</span>
+              <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-gold-50 px-3 py-1 text-[15px] font-semibold text-maroon-700 transition-colors group-hover:bg-maroon-700 group-hover:text-white">
+                See photos →
+              </span>
+            </motion.a>
           ))}
         </div>
       </div>

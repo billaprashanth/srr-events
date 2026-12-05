@@ -3,25 +3,33 @@ import "@fontsource-variable/inter-tight";
 import "@fontsource-variable/fraunces/index.css";
 import "@fontsource-variable/fraunces/wght-italic.css";
 import "@fontsource/anton";
+import "@fontsource/noto-sans-telugu/400.css";
+import "@fontsource/noto-sans-telugu/500.css";
 import "@fontsource/noto-sans-telugu/600.css";
+import "@fontsource/noto-sans-telugu/700.css";
+import "@fontsource/suranna";
 import "./globals.css";
 import { PlanProvider } from "@/lib/plan";
 import PlanDrawer from "@/components/PlanDrawer";
-import { BRAND } from "@/lib/data";
-
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://srr-events.vercel.app";
+import Intro from "@/components/Intro";
+import CallBar from "@/components/CallBar";
+import ScrollProgress from "@/components/ScrollProgress";
+import { BRAND, SITE } from "@/lib/data";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: "SRR Events · Wedding & Event Decorators in Kathlapur, Telangana",
+  title: "SRR Events · పెళ్లి అలంకరణ · Wedding & Event Decorators in Kathlapur, Telangana",
   description:
     "SRR Events designs and builds wedding mandapams, reception stages, haldi décor, grand entrances, birthday balloon décor and cradle ceremonies across Telangana. Call Ganesh Billa on +91 94417 01754.",
-  keywords: ["wedding decorators Telangana", "mandapam decoration", "haldi decoration", "event planner Vemulawada", "Kathlapur", "SRR Events", "birthday balloon decoration", "reception stage"],
+  keywords: ["wedding decorators Telangana", "mandapam decoration", "haldi decoration", "event planner Vemulawada", "Kathlapur", "SRR Events", "birthday balloon decoration", "reception stage", "trending wedding backdrop", "Radha Krishna backdrop", "పెళ్లి డెకరేషన్", "పెళ్లి మండపం అలంకరణ", "హల్దీ డెకరేషన్", "పుట్టినరోజు డెకరేషన్"],
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "SRR Events · Crafted for your Muhurtham",
+    title: "SRR Events · మీ ముహూర్తానికి, మా అలంకరణ",
     description: "Temple mandapams, marigold haldis, glowing entrances and birthday wonderlands from Kathlapur, Telangana.",
     images: [{ url: "/og.jpg", width: 1200, height: 630 }],
     type: "website",
+    url: SITE,
+    siteName: "SRR Events",
     locale: "en_IN",
   },
   twitter: { card: "summary_large_image", images: ["/og.jpg"] },
@@ -49,7 +57,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <PlanProvider>
+          <Intro />
+          <ScrollProgress />
           {children}
+          <CallBar />
           <PlanDrawer />
         </PlanProvider>
       </body>
