@@ -25,14 +25,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     title: "SRR Events · మీ ముహూర్తానికి, మా అలంకరణ",
-    description: "Temple mandapams, marigold haldis, glowing entrances and birthday wonderlands from Kathlapur, Telangana.",
-    images: [{ url: "/og.jpg", width: 1200, height: 630 }],
+    description: "పెళ్లి మండపాలు, హల్దీ, రిసెప్షన్, పుట్టినరోజు అలంకరణ · Trending Radha Krishna, Sita Rama & Shiva Parvati backdrops. Kathlapur, Telangana · Call +91 94417 01754.",
+    images: [{ url: "/og-srr.jpg", width: 1200, height: 630, type: "image/jpeg", alt: "SRR Events · Wedding & Event Decorators" }],
     type: "website",
     url: SITE,
     siteName: "SRR Events",
     locale: "en_IN",
   },
-  twitter: { card: "summary_large_image", images: ["/og.jpg"] },
+  twitter: { card: "summary_large_image", images: ["/og-srr.jpg"] },
 };
 
 export const viewport: Viewport = { themeColor: "#5C0E1C", width: "device-width", initialScale: 1 };
@@ -43,7 +43,7 @@ const jsonLd = {
   name: BRAND.name,
   description: "Wedding and event decoration: mandapams, receptions, haldi, entrances, birthdays and cradle ceremonies.",
   telephone: BRAND.phoneRaw,
-  image: `${SITE}/og.jpg`,
+  image: `${SITE}/og-srr.jpg`,
   url: SITE,
   address: { "@type": "PostalAddress", streetAddress: "Vemulawada Road, opposite the substation", addressLocality: "Kathlapur", addressRegion: "Telangana", postalCode: "505462", addressCountry: "IN" },
   founder: BRAND.owner,
