@@ -18,6 +18,8 @@ export const thumb = (id: string) => `/media/${id}-sm.webp`;
 /** Resized, re-encoded copy served by the Next.js image optimiser (widths must be in next.config images sizes). */
 export const opt = (id: string, w: 640 | 828 | 1080 | 1200 | 1920, q = 72) =>
   `/_next/image?url=${encodeURIComponent(img(id))}&w=${w}&q=${q}`;
+/** Public page for one design; its link preview in WhatsApp shows the photo. */
+export const designUrl = (id: string) => `${SITE}/design/${id}`;
 export const srcSet = (id: string) => `${opt(id, 640)} 640w, ${opt(id, 1080)} 1080w, ${opt(id, 1920)} 1920w`;
 
 export type CategoryKey =

@@ -54,8 +54,8 @@ export default function PlanDrawer() {
                           <span className="h-14 w-14 rounded-xl bg-gold-50" />
                         )}
                         <div className="min-w-0 flex-1">
-                          <p className="truncate font-medium">{x.title}</p>
-                          <p className="text-[13px] text-ink/50">{x.kind}</p>
+                          <p className="truncate text-[17px] font-medium">{x.title}</p>
+                          <p className="text-[15px] text-ink/60">{x.kind}</p>
                         </div>
                         <button onClick={() => remove(x.id)} className="p-2 text-ink/40 hover:text-maroon-700" aria-label={`Remove ${x.title}`}>
                           <Trash2 className="h-4 w-4" />
@@ -67,15 +67,15 @@ export default function PlanDrawer() {
               </div>
 
               <div className="border-t border-ink/10 px-6 py-5">
-                <p className="text-sm text-ink/55">We&apos;ll reply with ideas and a quote for everything in your plan.</p>
+                <p className="text-[16px] text-ink/65">Each design goes with a link to its photo, so we see exactly what you picked.</p>
                 <div className="mt-4 flex gap-3">
                   <a
                     href={waLink(buildMessage({}, items))}
                     target="_blank"
                     rel="noreferrer"
-                    className={`flex flex-1 items-center justify-center gap-2 rounded-full bg-[#128C4A] px-5 py-3.5 font-semibold text-white transition hover:brightness-110 ${items.length ? "" : "pointer-events-none opacity-40"}`}
+                    className={`flex flex-1 items-center justify-center gap-2 rounded-full bg-[#128C4A] min-h-[56px] px-5 py-3.5 text-[17px] font-semibold text-white transition hover:brightness-110 ${items.length ? "" : "pointer-events-none opacity-40"}`}
                   >
-                    <WhatsAppIcon /> Send plan on WhatsApp
+                    <WhatsAppIcon /> <span className="font-telugu">పంపండి</span> · Send plan with photos
                   </a>
                   <Link href="/#contact" onClick={() => setOpen(false)} className="icon-btn !h-[52px] !w-[52px]" aria-label="Go to the enquiry form">
                     <Send className="h-4 w-4" />
@@ -108,15 +108,6 @@ export default function PlanDrawer() {
         )}
       </AnimatePresence>
 
-      <a
-        href={waLink("Hi SRR Events!")}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Chat on WhatsApp"
-        className="fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_12px_30px_-8px_rgba(18,140,74,.7)] transition hover:scale-110"
-      >
-        <WhatsAppIcon className="h-7 w-7" />
-      </a>
     </>
   );
 }

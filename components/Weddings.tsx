@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
-import { WEDDINGS, opt, thumb, waLink } from "@/lib/data";
+import { WEDDINGS, designUrl, opt, thumb, waLink } from "@/lib/data";
 import { usePlan } from "@/lib/plan";
 import { SectionTitle, WhatsAppIcon } from "./ui";
 
@@ -90,7 +90,7 @@ export default function Weddings() {
             {added ? "In your plan" : "Add to my plan"}
           </button>
           <a
-            href={waLink(`నమస్తే SRR Events! I liked the ${w.name} mandapam on your website. Please share details.`)}
+            href={waLink(`నమస్తే SRR Events! I liked the ${w.name} mandapam on your website. Please share details.\n${designUrl(w.id)}`)}
             target="_blank"
             rel="noreferrer"
             className="hidden min-h-[56px] items-center gap-2 rounded-full bg-[#128C4A] px-6 text-[17px] font-semibold text-white sm:inline-flex"
