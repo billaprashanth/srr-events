@@ -45,7 +45,7 @@ export default function Hero() {
               src={opt(HERO_SLIDES[i], 1920)}
               srcSet={srcSet(HERO_SLIDES[i])}
               sizes="100vw"
-              alt="Decoration by SRR Events"
+              alt="Decoration by BILLA Events"
               className="h-full w-full animate-kenburns object-cover"
               fetchPriority={i === 0 ? "high" : "auto"}
             />
@@ -123,7 +123,7 @@ export default function Hero() {
               <span>Call {BRAND.phone}</span>
             </span>
           </a>
-          <a href={waLink("నమస్తే SRR Events! Hi, I want to plan an event.")} target="_blank" rel="noreferrer" className="btn-big bg-[#128C4A] text-white">
+          <a href={waLink("నమస్తే BILLA Events! Hi, I want to plan an event.")} target="_blank" rel="noreferrer" className="btn-big bg-[#128C4A] text-white">
             <WhatsAppIcon className="h-6 w-6" />
             <span className="flex flex-col items-start leading-tight">
               <span className="font-telugu text-[16px]">వాట్సాప్ లో మాట్లాడండి</span>

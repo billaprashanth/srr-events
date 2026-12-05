@@ -10,7 +10,7 @@ const PETALS = [
   "M24 22c-5-3-11-4-18-2 5 4 11 5 18 2Z",
 ];
 
-/** Opening curtain: the SRR lotus blooms, the name appears, then the curtain lifts. Shown once per visit. */
+/** Opening curtain: the BILLA Events lotus blooms, the name appears, then the curtain lifts. Shown once per visit. */
 export default function Intro() {
   const reduce = useReducedMotion();
   const [show, setShow] = useState(true);
@@ -54,7 +54,7 @@ export default function Intro() {
             transition={{ duration: 1, delay: 0.7 }}
             className="mt-5 font-serif text-3xl text-white sm:text-4xl"
           >
-            SRR EVENTS
+            BILLA EVENTS
           </motion.p>
           <motion.p
             initial={{ opacity: 0, y: 8 }}

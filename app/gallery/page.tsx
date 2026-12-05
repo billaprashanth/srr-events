@@ -5,8 +5,8 @@ import Footer from "@/components/Footer";
 import GalleryGrid from "@/components/GalleryGrid";
 
 export const metadata: Metadata = {
-  title: "Gallery · గ్యాలరీ · SRR Events",
-  description: "Real wedding mandapams, reception stages, haldi setups, entrances, birthday and cradle ceremony décor by SRR Events, Kathlapur.",
+  title: "Gallery · గ్యాలరీ · BILLA Events",
+  description: "Real wedding mandapams, reception stages, haldi setups, entrances, birthday and cradle ceremony décor by BILLA Events, Kathlapur.",
 };
 
 export default function GalleryPage() {

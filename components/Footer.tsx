@@ -44,7 +44,7 @@ export default function Footer({ base = "" }: { base?: string }) {
                 ["Wedding collection", "weddings"],
                 ["Videos", "reels"],
                 ["How we work", "process"],
-                ["Why SRR", "why"],
+                ["Why BILLA Events", "why"],
               ].map(([l, id]) => (
                 <li key={id}>
                   <a href={`${base}#${id}`} className="hover:text-white">
@@ -65,7 +65,7 @@ export default function Footer({ base = "" }: { base?: string }) {
         </div>
 
         <div className="mt-14 flex flex-col justify-between gap-3 border-t border-white/15 pt-6 text-[15px] text-white/55 sm:flex-row">
-          <p>© {new Date().getFullYear()} SRR Events. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} BILLA Events. All rights reserved.</p>
           <p>Designed & Developed by Prashanth Billa</p>
         </div>
       </div>

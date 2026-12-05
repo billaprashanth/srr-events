@@ -17,7 +17,7 @@ export function Logo({ light = true, compact = false }: { light?: boolean; compa
   return (
     <span className={`flex flex-col items-center leading-none ${light ? "text-white" : "text-maroon-800"}`}>
       <Lotus className="mb-0.5 h-4 w-7 text-gold-300" />
-      <span className="font-serif text-[19px] font-medium tracking-[0.2em] sm:text-[21px]">SRR&nbsp;EVENTS</span>
+      <span className="font-serif text-[16px] font-medium tracking-[0.12em] sm:text-[21px] sm:tracking-[0.2em]">BILLA&nbsp;EVENTS</span>
       {!compact && <span className="mt-1 text-[9px] font-semibold tracking-[0.36em] text-gold-300">DÉCOR · WEDDINGS</span>}
     </span>
   );

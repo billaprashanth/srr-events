@@ -75,7 +75,7 @@ export default function Lightbox({ list, index, onIndex, onClose }: { list: Phot
                     src={opt(p.id, 1200)}
                     srcSet={srcSet(p.id)}
                     sizes="90vw"
-                    alt={`${catLabel(p.cat)} decoration by SRR Events`}
+                    alt={`${catLabel(p.cat)} decoration by BILLA Events`}
                     className="max-h-[52svh] w-auto max-w-[min(88vw,1100px)] object-contain"
                     style={{ backgroundImage: `url(${thumb(p.id)})`, backgroundSize: "cover" }}
                   />
@@ -113,7 +113,7 @@ export default function Lightbox({ list, index, onIndex, onClose }: { list: Phot
             <a
               target="_blank"
               rel="noreferrer"
-              href={waLink(`Hi SRR Events, I liked this setup on your website: ${photoTitle(p)} (${catLabel(p.cat)}). Can you share details?\n${designUrl(p.id)}`)}
+              href={waLink(`Hi BILLA Events, I liked this setup on your website: ${photoTitle(p)} (${catLabel(p.cat)}). Can you share details?\n${designUrl(p.id)}`)}
               className="mt-3 inline-flex min-h-[56px] items-center gap-2 rounded-full bg-[#128C4A] px-6 text-[17px] font-bold text-white hover:brightness-110"
             >
               <WhatsAppIcon className="h-5 w-5" /> <span className="font-telugu">ఈ డిజైన్ కావాలి</span> · Ask on WhatsApp

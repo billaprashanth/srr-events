@@ -1,7 +1,7 @@
 import photosJson from "./photos.json";
 
 export const BRAND = {
-  name: "SRR Events",
+  name: "BILLA Events",
   owner: "Ganesh Billa",
   phone: "+91 94417 01754",
   phoneRaw: "+919441701754",
@@ -119,7 +119,7 @@ export const photoTitle = (p: Photo) => {
   return t ? `${t.en} · ${t.te}` : `${catShort(p.cat)} · Look ${String(p.n).padStart(2, "0")}`;
 };
 
-/** The 2026 trending backdrops, already branded with the SRR Events badge. */
+/** The 2026 trending backdrops, already branded with the BILLA Events badge. */
 export const TRENDING: { id: string; en: string; te: string; note: string }[] = [
   { id: "trending-04", en: "Radha Krishna", te: "రాధా కృష్ణ", note: "Painted backdrop · banana leaves · brass gramophones" },
   { id: "trending-07", en: "Sita Rama Kalyanam", te: "సీతా రామ కళ్యాణం", note: "Rama & Sita mural · white cows · banana plants" },

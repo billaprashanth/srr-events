@@ -55,7 +55,7 @@ export default function GalleryGrid() {
             aria-label={`Open ${photoTitle(p)}`}
           >
             { }
-            <img src={thumb(p.id)} alt={`${catLabel(p.cat)} by SRR Events`} loading="lazy" width={p.w} height={p.h} className="h-auto w-full transition-transform duration-700 group-hover:scale-105" />
+            <img src={thumb(p.id)} alt={`${catLabel(p.cat)} by BILLA Events`} loading="lazy" width={p.w} height={p.h} className="h-auto w-full transition-transform duration-700 group-hover:scale-105" />
             <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-3 pt-10 text-left text-[15px] font-semibold text-white opacity-0 transition group-hover:opacity-100">
               {photoTitle(p)}
             </span>
