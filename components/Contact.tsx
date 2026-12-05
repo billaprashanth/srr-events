@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { MapPin, Phone, Send } from "lucide-react";
-import { BRAND, waLink } from "@/lib/data";
+import { BRAND, designUrl, waLink } from "@/lib/data";
 import { usePlan } from "@/lib/plan";
 import { SectionTitle, WhatsAppIcon } from "./ui";
 import Reveal from "./Reveal";
@@ -19,7 +19,7 @@ const EVENTS = [
 
 export function buildMessage(
   f: Record<string, string>,
-  items: { title: string; kind: string }[],
+  items: { title: string; kind: string; image?: string }[],
 ) {
   const lines = [
     "Hi SRR Events! I'd like to plan an event.",
@@ -32,7 +32,10 @@ export function buildMessage(
     f.guests && `Guests: ${f.guests}`,
     items.length > 0 && "",
     items.length > 0 && "From my plan on your website:",
-    ...items.map((x) => `• ${x.title} (${x.kind})`),
+    ...items.flatMap((x, i) => [
+      `${i + 1}. ${x.title} (${x.kind})`,
+      ...(x.image ? [`   Photo: ${designUrl(x.image)}`] : []),
+    ]),
     f.note && "",
     f.note && `Note: ${f.note}`,
   ];
